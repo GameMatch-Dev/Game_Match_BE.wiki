@@ -12,12 +12,16 @@
 | 토큰 교환 | `POST /auth/token` | 로그인 후 토큰을 교환합니다. |
 | 내 계정 | `GET /auth/me` | 인증된 사용자 정보를 조회합니다. |
 
+[![컨트롤러 코드](https://img.shields.io/badge/%EC%BB%A8%ED%8A%B8%EB%A1%A4%EB%9F%AC%20%EC%BD%94%EB%93%9C-475569?style=for-the-badge)](https://github.com/GameMatch-Dev/Game_Match_BE/blob/main/src/main/java/com/hd/gamematch/auth/adapter/in/web/AuthController.java)
+
 ## 게임 조회
 
 | 기능 | 메서드와 경로 | 동작 |
 | --- | --- | --- |
 | 게임 목록 | `GET /games` | 등록된 게임을 조회합니다. |
 | 게임 상세 | `GET /games/{gameId}` | 지정한 게임 정보를 조회합니다. |
+
+[![컨트롤러 코드](https://img.shields.io/badge/%EC%BB%A8%ED%8A%B8%EB%A1%A4%EB%9F%AC%20%EC%BD%94%EB%93%9C-475569?style=for-the-badge)](https://github.com/GameMatch-Dev/Game_Match_BE/blob/main/src/main/java/com/hd/gamematch/game/adapter/in/web/GameController.java)
 
 ## 게임 프로필
 
@@ -28,6 +32,8 @@
 | 내 게임 프로필 | `GET /game-users/me/games/{gameId}` | 해당 게임에 등록한 내 프로필을 조회합니다. |
 | 프로필 수정 | `PATCH /game-users/{gameUserId}` | 지정한 게임 프로필을 수정합니다. |
 | 프로필 검색 | `GET /game-users/search` | 게임 프로필을 페이지 단위로 검색합니다. |
+
+[![컨트롤러 코드](https://img.shields.io/badge/%EC%BB%A8%ED%8A%B8%EB%A1%A4%EB%9F%AC%20%EC%BD%94%EB%93%9C-475569?style=for-the-badge)](https://github.com/GameMatch-Dev/Game_Match_BE/blob/main/src/main/java/com/hd/gamematch/gameuser/adapter/in/web/GameUserController.java)
 
 ---
 

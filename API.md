@@ -1,6 +1,8 @@
-[← 프로젝트 README](https://github.com/GameMatch-Dev/Game_Match_BE/tree/docs/readme-review)
+[![프로젝트 README](https://img.shields.io/badge/README-334155?style=flat-square&logo=github&logoColor=white)](https://github.com/GameMatch-Dev/Game_Match_BE/tree/docs/readme-review)
 
 # GameMatch API
+
+[![문서 홈](https://img.shields.io/badge/%EB%AC%B8%EC%84%9C%20%ED%99%88-475569?style=for-the-badge)](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/Home) ![API 명세](https://img.shields.io/badge/API%20%EB%AA%85%EC%84%B8-0969DA?style=for-the-badge) [![아키텍처](https://img.shields.io/badge/%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-475569?style=for-the-badge)](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/Architecture) [![핵심 구현](https://img.shields.io/badge/%ED%95%B5%EC%8B%AC%20%EA%B5%AC%ED%98%84-475569?style=for-the-badge)](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/Core-Implementation) [![로컬 실행](https://img.shields.io/badge/%EB%A1%9C%EC%BB%AC%20%EC%8B%A4%ED%96%89-475569?style=for-the-badge)](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/Local-Setup)
 
 아래 표는 이 저장소의 컨트롤러에서 확인한 인증, 게임, 게임 프로필 API입니다. 요청 필드와 응답 DTO는 링크된 소스에서 확인할 수 있습니다.
 
@@ -37,4 +39,4 @@
 
 ---
 
-[← 프로젝트 README](https://github.com/GameMatch-Dev/Game_Match_BE/tree/docs/readme-review)
+[![프로젝트 README](https://img.shields.io/badge/README-334155?style=flat-square&logo=github&logoColor=white)](https://github.com/GameMatch-Dev/Game_Match_BE/tree/docs/readme-review)

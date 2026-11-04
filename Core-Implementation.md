@@ -1,8 +1,6 @@
 # 핵심 구현
 
-[문서 홈](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/Home)　|　[API 명세](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/API)　|　[아키텍처](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/Architecture)　|　**핵심 구현**　|　[로컬 실행](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/Local-Setup)
-
----
+[![문서 홈](https://img.shields.io/badge/%EB%AC%B8%EC%84%9C%20%ED%99%88-475569?style=for-the-badge)](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/Home) [![API 명세](https://img.shields.io/badge/API%20%EB%AA%85%EC%84%B8-475569?style=for-the-badge)](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/API) [![아키텍처](https://img.shields.io/badge/%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-475569?style=for-the-badge)](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/Architecture) ![핵심 구현](https://img.shields.io/badge/%ED%95%B5%EC%8B%AC%20%EA%B5%AC%ED%98%84-0969DA?style=for-the-badge) [![로컬 실행](https://img.shields.io/badge/%EB%A1%9C%EC%BB%AC%20%EC%8B%A4%ED%96%89-475569?style=for-the-badge)](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/Local-Setup)
 
 [게임 프로필 검색](#게임-프로필-검색에서-반복-조회-줄이기) | [친선경기 목록](#친선경기-목록에서-페이지-대상만-집계하기) | [동시 승인](#동시-승인에서-정원과-참가-기록-지키기)
 
@@ -76,3 +74,7 @@ return gameUsers.stream()
 **검증 결과**
 
 별도 HTTP 비교 시험에서 승인 요청을 동시에 보내고 처리 후 참가 기록을 확인했습니다. **정원 초과 0건, 중복 참가 0건**이었습니다. 위 처리 흐름과 결과는 비교 시험 환경 기준입니다.
+
+---
+
+[![README로 돌아가기](https://img.shields.io/badge/README%EB%A1%9C%20%EB%8F%8C%EC%95%84%EA%B0%80%EA%B8%B0-475569?style=for-the-badge)](https://github.com/GameMatch-Dev/Game_Match_BE/tree/docs/readme-review)

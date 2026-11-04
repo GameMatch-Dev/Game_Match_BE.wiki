@@ -4,11 +4,11 @@
 
 [![문서 홈](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/home.svg)](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/Home) [![API 명세](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/api.svg)](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/API) [![아키텍처](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/architecture.svg)](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/Architecture) ![핵심 구현](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/core-selected.svg) [![로컬 실행](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/local.svg)](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/Local-Setup)
 
-| 이 문서의 목차 |
-| :--- |
-| [게임 프로필 검색](#게임-프로필-검색에서-반복-조회-줄이기) |
-| [친선경기 목록](#친선경기-목록에서-페이지-대상만-집계하기) |
-| [동시 승인](#동시-승인에서-정원과-참가-기록-지키기) |
+**이 문서에서**
+
+1. [게임 프로필 검색의 반복 조회 줄이기](#게임-프로필-검색에서-반복-조회-줄이기)
+2. [친선경기 목록의 신청 현황 집계](#친선경기-목록에서-페이지-대상만-집계하기)
+3. [동시 승인에서 경기 정원 지키기](#동시-승인에서-정원과-참가-기록-지키기)
 
 ## 게임 프로필 검색에서 반복 조회 줄이기
 

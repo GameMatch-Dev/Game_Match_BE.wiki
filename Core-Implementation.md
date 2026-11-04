@@ -10,11 +10,13 @@
 
 **구현 사례 바로가기**
 
-[![프로필 검색 — 반복 조회를 일괄 조회로](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/case-aligned-1.svg)](#게임-프로필-검색에서-반복-조회-줄이기) [![경기 목록 — 페이지에 보이는 경기만 집계](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/case-aligned-2.svg)](#친선경기-목록에서-페이지-대상만-집계하기) [![동시 승인 — 마지막 자리의 중복 승인 방지](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/case-aligned-3.svg)](#동시-승인에서-정원과-참가-기록-지키기)
+[![프로필 검색 — 반복 조회를 일괄 조회로](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/case-aligned-1.svg)](#게임-프로필-검색의-반복-조회-개선) [![경기 목록 — 페이지에 보이는 경기만 집계](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/case-aligned-2.svg)](#친선경기-목록의-페이지-단위-집계) [![동시 승인 — 마지막 자리의 중복 승인 방지](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/case-aligned-3.svg)](#동시-승인의-정원과-참가-기록-정합성)
 
 <br><br>
 
-## 게임 프로필 검색에서 반복 조회 줄이기
+<a id="게임-프로필-검색에서-반복-조회-줄이기"></a>
+
+## 게임 프로필 검색의 반복 조회 개선
 
 ### 문제
 
@@ -62,7 +64,9 @@ return gameUsers.stream()
 
 <br><br>
 
-## 친선경기 목록에서 페이지 대상만 집계하기
+<a id="친선경기-목록에서-페이지-대상만-집계하기"></a>
+
+## 친선경기 목록의 페이지 단위 집계
 
 ### 문제
 
@@ -105,15 +109,17 @@ return gameUsers.stream()
 
 <br><br>
 
-## 동시 승인에서 정원과 참가 기록 지키기
+<a id="동시-승인에서-정원과-참가-기록-지키기"></a>
 
-### 마지막 자리에 승인 요청이 겹치는 경우
+## 동시 승인의 정원과 참가 기록 정합성
+
+### 잔여 정원 1석의 동시 승인
 
 정원이 한 자리 남았을 때 서로 다른 참가 신청에 대한 승인 요청이 동시에 들어오면, 두 요청 모두 남은 자리가 있다고 판단할 수 있습니다. 같은 신청을 여러 번 승인할 때는 참가 기록이 중복될 수 있습니다. 두 경우를 막기 위해 정원 확인부터 신청 상태 변경과 참가 기록 생성까지를 하나의 승인 흐름으로 다뤘습니다.
 
 <br>
 
-### 비관적 락으로 승인 처리 순서 정하기
+### 비관적 락 기반 승인 순서 제어
 
 비관적 락을 적용한 비교 시험의 처리 흐름입니다.
 

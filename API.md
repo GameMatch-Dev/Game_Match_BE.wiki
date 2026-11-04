@@ -69,7 +69,7 @@
 > [!NOTE]
 > **프로필 검색의 조회 전략**
 >
-> 목록마다 게임과 사용자를 다시 조회하던 흐름을 일괄 조회로 변경했습니다. 처리 코드와 SQL 횟수 검증은 [핵심 구현](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/Core-Implementation#게임-프로필-검색에서-반복-조회-줄이기)에서 설명합니다.
+> 목록마다 게임과 사용자를 다시 조회하던 흐름을 일괄 조회로 변경했습니다. 처리 코드와 SQL 횟수 검증은 [핵심 구현](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/Core-Implementation#게임-프로필-검색의-반복-조회-개선)에서 설명합니다.
 
 <br><br>
 

@@ -99,7 +99,7 @@ Flyway가 `V1__create_initial_schema.sql`을 적용하고, Hibernate는 `ddl-aut
 
 <br>
 
-### 실행이 막힐 때 확인할 위치
+### 실행 오류 점검
 
 | 증상 | 먼저 확인할 설정 |
 | --- | --- |

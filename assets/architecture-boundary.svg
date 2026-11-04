@@ -1,1 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="352" viewBox="0 0 880 352" role="img"><title>요청 흐름과 코드 의존 방향은 다릅니다</title><rect width="880" height="352" rx="16" fill="#f6f8fc"/><style>text{font-family:Arial,'Malgun Gothic',sans-serif;fill:#19324d}.title{font-size:23px;font-weight:700}.small{font-size:14px;fill:#586b80}.label{font-size:16px;font-weight:700}</style><text x="32" y="42" class="title">요청 흐름과 코드 의존 방향은 다릅니다</text><text x="32" y="70" class="small">포트는 애플리케이션이 정의하고, 저장 기술을 다루는 어댑터가 구현합니다.</text><text x="32" y="131" class="label">호출 흐름</text><rect x="170" y="106" width="204" height="76" rx="10" fill="#ffffff" stroke="#cbd8e7"/><text x="186" y="135" class="label">웹 어댑터</text><text x="186" y="160" class="small">요청 조건과 응답 변환</text><path d="M378 144h15m-5 -5 5 5 -5 5" fill="none" stroke="#7691b1" stroke-width="2"/><rect x="398" y="106" width="204" height="76" rx="10" fill="#eaf2ff" stroke="#cbd8e7"/><text x="414" y="135" class="label">유스케이스</text><text x="414" y="160" class="small">처리 순서와 포트 호출</text><path d="M606 144h15m-5 -5 5 5 -5 5" fill="none" stroke="#7691b1" stroke-width="2"/><rect x="626" y="106" width="204" height="76" rx="10" fill="#eaf7f2" stroke="#cbd8e7"/><text x="642" y="135" class="label">영속성 어댑터</text><text x="642" y="160" class="small">조회, 저장과 DB 접근</text><text x="32" y="247" class="label">책임 경계</text><rect x="170" y="222" width="204" height="76" rx="10" fill="#ffffff" stroke="#cbd8e7"/><text x="186" y="251" class="label">외부 입력</text><text x="186" y="276" class="small">HTTP와 요청 DTO</text><path d="M378 260h15m-5 -5 5 5 -5 5" fill="none" stroke="#7691b1" stroke-width="2"/><rect x="398" y="222" width="204" height="76" rx="10" fill="#eaf2ff" stroke="#cbd8e7"/><text x="414" y="251" class="label">애플리케이션 / 도메인</text><text x="414" y="276" class="small">계약과 업무 규칙</text><path d="M606 260h15m-5 -5 5 5 -5 5" fill="none" stroke="#7691b1" stroke-width="2"/><rect x="626" y="222" width="204" height="76" rx="10" fill="#eaf7f2" stroke="#cbd8e7"/><text x="642" y="251" class="label">외부 저장소</text><text x="642" y="276" class="small">JPA 엔티티와 SQL</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="500" viewBox="0 0 880 500" role="img">
+<title>요청 처리 흐름과 포트 기반 의존 관계</title>
+<defs><marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#527091"/></marker></defs>
+<rect width="880" height="500" rx="16" fill="#f6f8fc"/>
+<g font-family="Arial, Malgun Gothic, sans-serif" fill="#19324d">
+<text x="32" y="43" font-size="23" font-weight="700">요청 처리 흐름과 포트 기반 의존 관계</text>
+<text x="32" y="74" font-size="14" fill="#586b80">실행 순서와 코드의 의존 방향을 구분한 구조</text>
+<text x="32" y="122" font-size="16" font-weight="700">01. 요청 처리 흐름</text>
+<g fill="white" stroke="#cbd8e7">
+<rect x="32" y="145" width="170" height="64" rx="9"/>
+<rect x="247" y="145" width="170" height="64" rx="9"/>
+<rect x="462" y="145" width="170" height="64" rx="9"/>
+<rect x="677" y="145" width="170" height="64" rx="9"/>
+</g>
+<g text-anchor="middle" font-size="16" font-weight="700">
+<text x="117" y="173">웹 어댑터</text><text x="332" y="173">유스케이스</text><text x="547" y="173">출력 포트</text><text x="762" y="173">JPA 어댑터</text>
+</g>
+<g text-anchor="middle" font-size="13" fill="#586b80">
+<text x="117" y="194">HTTP 요청 해석</text><text x="332" y="194">처리 순서 결정</text><text x="547" y="194">조회와 저장 계약</text><text x="762" y="194">DB 접근과 변환</text>
+</g>
+<g fill="none" stroke="#527091" stroke-width="1.7" marker-end="url(#tip)">
+<path d="M208 177H239"/><path d="M423 177H454"/><path d="M638 177H669"/>
+</g>
+<line x1="32" y1="244" x2="848" y2="244" stroke="#d8e2ed"/>
+<text x="32" y="282" font-size="16" font-weight="700">02. 코드 의존 관계</text>
+<rect x="32" y="304" width="515" height="154" rx="12" fill="#eaf2ff" stroke="#bfd3ee"/>
+<text x="52" y="332" font-size="14" fill="#315c94">애플리케이션 내부</text>
+<rect x="52" y="355" width="180" height="64" rx="9" fill="white" stroke="#bfd3ee"/>
+<rect x="345" y="355" width="180" height="64" rx="9" fill="white" stroke="#bfd3ee"/>
+<rect x="650" y="355" width="197" height="64" rx="9" fill="#eaf7f2" stroke="#b8d9cd"/>
+<g text-anchor="middle" font-size="16" font-weight="700">
+<text x="142" y="392">유스케이스</text><text x="435" y="392">출력 포트</text><text x="748" y="392">JPA 어댑터</text>
+</g>
+<g fill="none" stroke="#527091" stroke-width="1.7" marker-end="url(#tip)">
+<path d="M240 387H337"/><path d="M642 387H555" stroke-dasharray="5 4"/>
+</g>
+<g text-anchor="middle" font-size="13" fill="#586b80">
+<text x="288" y="375">사용</text><text x="599" y="375">구현</text>
+<text x="748" y="444">외부 기술: JPA와 DB</text>
+</g></g></svg>

@@ -16,27 +16,27 @@
 
 <br><br>
 
-## 어떤 내용이 궁금한가요?
+## 문서 안내
 
-### 요청과 응답이 궁금하다면
+### API 명세
 
 [API 명세](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/API)에서 인증, 게임 조회, 게임 프로필의 요청 경로와 역할을 확인할 수 있습니다. 각 기능 아래에는 해당 컨트롤러로 이동하는 링크를 두었습니다.
 
 <br>
 
-### 구조를 선택한 이유가 궁금하다면
+### 아키텍처와 설계 근거
 
 [아키텍처](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/Architecture)에서 헥사고날을 선택한 배경, 포트와 어댑터의 책임, 구조를 나누면서 감수한 비용을 설명합니다.
 
 <br>
 
-### 문제를 해결한 과정이 궁금하다면
+### 핵심 구현과 검증
 
 [핵심 구현](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/Core-Implementation)에서 반복 조회, 경기별 신청 집계, 동시 승인 사례를 다룹니다. 각 사례는 문제, 처리 흐름, 선택 이유, 검증 결과 순서로 읽을 수 있습니다.
 
 <br>
 
-### 직접 실행하려면
+### 로컬 실행
 
 [로컬 실행](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/Local-Setup)에서 준비 사항과 환경 변수, 테스트와 실행 명령을 확인할 수 있습니다.
 

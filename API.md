@@ -59,7 +59,6 @@
 | 프로필 생성 | `POST /game-users` | 게임별 사용자 프로필을 만듭니다. |
 | 프로필 상세 | `GET /game-users/{gameUserId}` | 게임 프로필 하나를 조회합니다. |
 | 내 게임 프로필 | `GET /game-users/me/games/{gameId}` | 해당 게임에 등록한 내 프로필을 조회합니다. |
-| 프로필 수정 | `PATCH /game-users/{gameUserId}` | 지정한 게임 프로필을 수정합니다. |
 | 프로필 검색 | `GET /game-users/search` | 게임 프로필을 페이지 단위로 검색합니다. |
 
 [![컨트롤러 코드](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/source.svg)](https://github.com/GameMatch-Dev/Game_Match_BE/blob/main/src/main/java/com/hd/gamematch/gameuser/adapter/in/web/GameUserController.java)

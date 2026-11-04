@@ -1,5 +1,9 @@
 # 로컬 실행
 
+[문서 홈](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/Home)　|　[API 명세](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/API)　|　[아키텍처](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/Architecture)　|　[핵심 구현](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/Core-Implementation)　|　**로컬 실행**
+
+---
+
 ## 준비와 실행
 
 JDK 17을 준비한 뒤 백엔드 저장소 루트에서 Gradle Wrapper를 사용합니다.

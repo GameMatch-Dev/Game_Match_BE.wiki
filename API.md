@@ -1,5 +1,9 @@
 # GameMatch API
 
+[문서 홈](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/Home)　|　**API 명세**　|　[아키텍처](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/Architecture)　|　[핵심 구현](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/Core-Implementation)　|　[로컬 실행](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/Local-Setup)
+
+---
+
 아래 표는 이 저장소의 컨트롤러에서 확인한 인증, 게임, 게임 프로필 API입니다. 요청 필드와 응답 DTO는 링크된 소스에서 확인할 수 있습니다.
 
 ## 인증

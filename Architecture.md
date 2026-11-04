@@ -1,5 +1,9 @@
 # 아키텍처
 
+[문서 홈](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/Home)　|　[API 명세](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/API)　|　**아키텍처**　|　[핵심 구현](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/Core-Implementation)　|　[로컬 실행](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/Local-Setup)
+
+---
+
 ## 왜 헥사고날 아키텍처를 선택했나
 
 경기 생성과 참가 승인에는 모집 상태, 남은 정원, 신청 상태처럼 함께 판단해야 하는 규칙이 있습니다. 경기 생성 기능을 만들면서 규칙을 처리하는 코드에 JPA 엔티티 변환과 저장 과정까지 섞이면, 어느 코드가 경기 규칙을 결정하는지 따라가기 어려웠습니다.

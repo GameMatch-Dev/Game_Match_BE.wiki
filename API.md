@@ -6,7 +6,7 @@
 
 <br>
 
-신버전의 인증, 게임 조회, 게임 프로필 API와 구버전의 친선경기, 커뮤니티 등 주요 API를 한곳에서 확인할 수 있습니다. 요청 필드와 응답 DTO의 상세 정의는 각 기능 아래의 소스 링크에서 확인할 수 있습니다.
+기능별 API 경로와 동작을 정리했습니다. 같은 기능이 두 저장소에 있으면 신버전 기준으로 표기했습니다. 각 표 아래 코드 링크에서 해당 경로의 구현을 확인할 수 있습니다.
 
 <br>
 
@@ -60,8 +60,12 @@
 | 프로필 상세 | `GET /game-users/{gameUserId}` | 게임 프로필 하나를 조회합니다. |
 | 내 게임 프로필 | `GET /game-users/me/games/{gameId}` | 해당 게임에 등록한 내 프로필을 조회합니다. |
 | 프로필 검색 | `GET /game-users/search` | 게임 프로필을 페이지 단위로 검색합니다. |
+| 사용자별 프로필 | `GET /game-users/users/{userId}/games/{gameId}` | 특정 사용자의 게임별 프로필 조회 |
+| 프로필 수정 | `PATCH /game-users/{gameUserId}` | 프로필 닉네임과 그룹 수정 |
 
 [![컨트롤러 코드](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/source.svg)](https://github.com/GameMatch-Dev/Game_Match_BE/blob/main/src/main/java/com/hd/gamematch/gameuser/adapter/in/web/GameUserController.java)
+
+[![프로필 추가 경로 코드](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/source.svg)](https://github.com/Siwon-Choi/Game_Match_BE_Legacy/blob/78f7b36a87768796428a45e7ca0db3b39a34ede4/src/main/java/com/example/game_match/gameuser/controller/GameUserController.java)
 
 <br>
 
@@ -74,22 +78,7 @@
 
 ---
 
-## 구버전에서 제공하는 기능
-
-아래 경로는 구버전 백엔드 기준입니다. 신버전과 겹치는 게임 조회와 프로필 조회, 생성, 검색은 위 표를 기준으로 삼았습니다. 구버전의 자체 로그인, 가입, 휴대폰 인증 흐름은 신버전 카카오 로그인과 분리되어 있어 통합 목록에서 제외했습니다.
-
-### 게임 프로필 보완
-
-| 메서드와 경로 | 동작 |
-| --- | --- |
-| `GET /game-users/users/{userId}/games/{gameId}` | 특정 사용자의 게임별 프로필 조회 |
-| `PATCH /game-users/{gameUserId}` | 프로필 닉네임과 그룹 수정 |
-
-[![컨트롤러 코드](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/source.svg)](https://github.com/Siwon-Choi/Game_Match_BE_Legacy/blob/78f7b36a87768796428a45e7ca0db3b39a34ede4/src/main/java/com/example/game_match/gameuser/controller/GameUserController.java)
-
-<br>
-
-### 게임 그룹
+## 04. 게임 그룹
 
 | 메서드와 경로 | 동작 |
 | --- | --- |
@@ -102,7 +91,7 @@
 
 <br>
 
-### 친선경기
+## 05. 친선경기
 
 | 메서드와 경로 | 동작 |
 | --- | --- |
@@ -115,7 +104,7 @@
 
 <br>
 
-### 참가 신청
+## 06. 참가 신청
 
 | 메서드와 경로 | 동작 |
 | --- | --- |
@@ -134,7 +123,7 @@
 
 <br>
 
-### 경기 참가
+## 07. 경기 참가
 
 | 메서드와 경로 | 동작 |
 | --- | --- |
@@ -147,7 +136,7 @@
 
 <br>
 
-### 게시글
+## 08. 게시글
 
 | 메서드와 경로 | 동작 |
 | --- | --- |
@@ -162,7 +151,7 @@
 
 <br>
 
-### 댓글
+## 09. 댓글
 
 | 메서드와 경로 | 동작 |
 | --- | --- |
@@ -177,7 +166,7 @@
 
 <br>
 
-### 게시글 이미지
+## 10. 게시글 이미지
 
 | 메서드와 경로 | 동작 |
 | --- | --- |
@@ -188,7 +177,7 @@
 
 <br>
 
-### 게시글 투표
+## 11. 게시글 투표
 
 | 메서드와 경로 | 동작 |
 | --- | --- |
@@ -199,7 +188,7 @@
 
 <br>
 
-### 친구
+## 12. 친구
 
 | 메서드와 경로 | 동작 |
 | --- | --- |

@@ -10,9 +10,13 @@
 
 ## 게임 프로필 검색에서 반복 조회 줄이기
 
+### 문제
+
 프로필 목록을 한 번 가져온 뒤 게임 정보와 사용자 존재 여부를 행마다 확인해, 결과가 늘수록 조회도 늘었습니다. 페이지에 포함된 ID를 모아 한꺼번에 읽도록 바꿨습니다. [GM-33 설계 기록](https://github.com/GameMatch-Dev/Game_Match_BE/blob/main/docs/adr/GM-33-game-user-search-query-strategy.md)
 
-![목록 → ID 모으기 → 게임과 사용자 일괄 조회 → 원래 순서로 응답](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/profile-query-flow.svg)
+![목록 → ID 모으기 → 게임과 사용자 일괄 조회 → 원래 순서로 응답](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/profile-comparison.svg)
+
+### 구현
 
 `GameUserPersistenceAdapter.toGameUserProfiles()`에서 ID를 `Set`으로 모아 중복을 제거합니다. 게임은 ID로 찾을 수 있게 `Map`으로 변환하고, 사용자는 연결 여부를 확인할 수 있게 ID만 `Set`에 담습니다.
 
@@ -29,23 +33,33 @@ return gameUsers.stream()
         .toList();
 ```
 
+### 선택 이유
+
 검색 결과를 다시 순회하는 이유는 DB의 일괄 조회가 입력 ID 순서를 보장하지 않기 때문입니다. 기존 스칼라 ID 구조를 유지하면서 검색 경로만 바꿀 수 있어, 조회 한 건을 줄이기 위해 JPA 연관관계를 새로 추가하는 것보다 변경 범위가 작았습니다. [영속성 어댑터](https://github.com/GameMatch-Dev/Game_Match_BE/blob/main/src/main/java/com/hd/gamematch/gameuser/adapter/out/persistence/GameUserPersistenceAdapter.java)
 
 ### 검증 결과
 
 서로 다른 게임과 사용자가 연결된 프로필 2건을 대상으로 Hibernate Statistics에서 SQL 실행 횟수를 확인했습니다. 목록 조회는 **5회에서 최대 3회**로 줄었습니다. 페이지 전체 건수를 구하는 쿼리는 이 측정과 별도입니다.
 
+---
+
 ## 친선경기 목록에서 페이지 대상만 집계하기
+
+### 문제
 
 경기마다 주최자와 게임을 조회하고 신청 현황을 집계하면 같은 종류의 SQL이 반복됩니다. 연관 조회를 묶은 뒤, 남은 집계는 현재 페이지에 표시할 경기만 대상으로 처리했습니다.
 
-![표시할 경기 선택 → 신청 집계 → 응답 조립](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/match-query-flow.svg)
+![표시할 경기 선택 → 신청 집계 → 응답 조립](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/match-comparison.svg)
+
+### 구현
 
 별도 실험의 `FriendlyMatchBenchmarkService`에서는 다음 순서로 조회합니다.
 
 1. `page_matches`에서 게임 ID로 필터링하고 경기 날짜, 시간, ID 순으로 정렬한 뒤 페이지 대상을 확정합니다.
 2. `request_stats`에서 대상 경기의 신청만 조인해 유효, 대기, 승인 건수와 최근 변경 시각을 경기별로 집계합니다.
 3. 페이지 대상에 주최자, 게임, 집계 결과를 연결합니다. 신청이 없는 경기도 보존하기 위해 집계 결과에는 `LEFT JOIN`을 사용하고 건수는 `COALESCE`로 0을 채웁니다.
+
+### 선택 이유
 
 신청 원본 행을 먼저 붙이면 경기 한 건이 여러 행으로 늘어납니다. 페이지를 경기 단위로 먼저 확정하면 그 뒤에 신청 집계를 붙여도 표시할 경기 수가 달라지지 않습니다.
 
@@ -59,6 +73,8 @@ return gameUsers.stream()
 | 주최자와 게임 조회를 목록 쿼리에 결합 | 81회 |
 | CTE에서 페이지를 확정하고 신청 현황을 일괄 집계 | 1회 |
 
+---
+
 ## 동시 승인에서 정원과 참가 기록 지키기
 
 ### 마지막 자리에 승인 요청이 겹치는 경우
@@ -69,7 +85,7 @@ return gameUsers.stream()
 
 비관적 락을 적용한 비교 시험의 처리 흐름입니다.
 
-![A가 잠금을 잡아 승인하는 동안 B는 대기하고, A 커밋 뒤 B는 정원 마감을 확인](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/approval-flow.svg)
+![A가 잠금을 잡아 승인하는 동안 B는 대기하고, A 커밋 뒤 B는 정원 마감을 확인](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/approval-timeline.svg)
 
 1. 승인 트랜잭션에서 대상 경기 행에 쓰기 잠금을 획득합니다. 같은 경기에 대한 다음 승인 요청은 앞선 트랜잭션이 끝날 때까지 기다립니다.
 2. 잠금을 획득한 뒤 신청 상태와 남은 정원을 확인합니다. 이미 승인한 신청에는 참가 기록을 다시 만들지 않고, 정원이 찬 경기에는 추가 승인을 허용하지 않습니다.

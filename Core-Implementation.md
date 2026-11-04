@@ -1,10 +1,14 @@
-[![프로젝트 README](https://img.shields.io/badge/README-334155?style=flat-square&logo=github&logoColor=white)](https://github.com/GameMatch-Dev/Game_Match_BE/tree/docs/readme-review)
+[![프로젝트 README](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/back.svg)](https://github.com/GameMatch-Dev/Game_Match_BE/tree/docs/readme-review)
 
 # 핵심 구현
 
-[![문서 홈](https://img.shields.io/badge/%EB%AC%B8%EC%84%9C%20%ED%99%88-475569?style=for-the-badge)](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/Home) [![API 명세](https://img.shields.io/badge/API%20%EB%AA%85%EC%84%B8-475569?style=for-the-badge)](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/API) [![아키텍처](https://img.shields.io/badge/%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-475569?style=for-the-badge)](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/Architecture) ![핵심 구현](https://img.shields.io/badge/%ED%95%B5%EC%8B%AC%20%EA%B5%AC%ED%98%84-0969DA?style=for-the-badge) [![로컬 실행](https://img.shields.io/badge/%EB%A1%9C%EC%BB%AC%20%EC%8B%A4%ED%96%89-475569?style=for-the-badge)](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/Local-Setup)
+[![문서 홈](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/home.svg)](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/Home) [![API 명세](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/api.svg)](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/API) [![아키텍처](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/architecture.svg)](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/Architecture) ![핵심 구현](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/core-selected.svg) [![로컬 실행](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/local.svg)](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/Local-Setup)
 
-[게임 프로필 검색](#게임-프로필-검색에서-반복-조회-줄이기) | [친선경기 목록](#친선경기-목록에서-페이지-대상만-집계하기) | [동시 승인](#동시-승인에서-정원과-참가-기록-지키기)
+| 이 문서의 목차 |
+| :--- |
+| [게임 프로필 검색](#게임-프로필-검색에서-반복-조회-줄이기) |
+| [친선경기 목록](#친선경기-목록에서-페이지-대상만-집계하기) |
+| [동시 승인](#동시-승인에서-정원과-참가-기록-지키기) |
 
 ## 게임 프로필 검색에서 반복 조회 줄이기
 
@@ -79,4 +83,4 @@ return gameUsers.stream()
 
 ---
 
-[![프로젝트 README](https://img.shields.io/badge/README-334155?style=flat-square&logo=github&logoColor=white)](https://github.com/GameMatch-Dev/Game_Match_BE/tree/docs/readme-review)
+[![프로젝트 README](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/back.svg)](https://github.com/GameMatch-Dev/Game_Match_BE/tree/docs/readme-review)

@@ -1,8 +1,8 @@
-[![프로젝트 README](https://img.shields.io/badge/README-334155?style=flat-square&logo=github&logoColor=white)](https://github.com/GameMatch-Dev/Game_Match_BE/tree/docs/readme-review)
+[![프로젝트 README](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/back.svg)](https://github.com/GameMatch-Dev/Game_Match_BE/tree/docs/readme-review)
 
 # GameMatch 개발 문서
 
-![문서 홈](https://img.shields.io/badge/%EB%AC%B8%EC%84%9C%20%ED%99%88-0969DA?style=for-the-badge) [![API 명세](https://img.shields.io/badge/API%20%EB%AA%85%EC%84%B8-475569?style=for-the-badge)](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/API) [![아키텍처](https://img.shields.io/badge/%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-475569?style=for-the-badge)](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/Architecture) [![핵심 구현](https://img.shields.io/badge/%ED%95%B5%EC%8B%AC%20%EA%B5%AC%ED%98%84-475569?style=for-the-badge)](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/Core-Implementation) [![로컬 실행](https://img.shields.io/badge/%EB%A1%9C%EC%BB%AC%20%EC%8B%A4%ED%96%89-475569?style=for-the-badge)](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/Local-Setup)
+![문서 홈](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/home-selected.svg) [![API 명세](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/api.svg)](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/API) [![아키텍처](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/architecture.svg)](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/Architecture) [![핵심 구현](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/core.svg)](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/Core-Implementation) [![로컬 실행](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/local.svg)](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/Local-Setup)
 
 게임별 커뮤니티에서 유저를 찾고, 친선경기를 모집하거나 참가를 신청하는 서비스입니다.
 
@@ -17,4 +17,4 @@
 
 ---
 
-[![프로젝트 README](https://img.shields.io/badge/README-334155?style=flat-square&logo=github&logoColor=white)](https://github.com/GameMatch-Dev/Game_Match_BE/tree/docs/readme-review)
+[![프로젝트 README](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/back.svg)](https://github.com/GameMatch-Dev/Game_Match_BE/tree/docs/readme-review)

@@ -16,7 +16,7 @@
 
 프로필 목록을 한 번 가져온 뒤 게임 정보와 사용자 존재 여부를 행마다 확인해, 결과가 늘수록 조회도 늘었습니다. 페이지에 포함된 ID를 모아 한꺼번에 읽도록 바꿨습니다. [GM-33 설계 기록](https://github.com/GameMatch-Dev/Game_Match_BE/blob/main/docs/adr/GM-33-game-user-search-query-strategy.md)
 
-![목록 → ID 모으기 → 게임과 사용자 일괄 조회 → 원래 순서로 응답](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/profile-comparison.svg)
+![목록 → ID 모으기 → 게임과 사용자 일괄 조회 → 원래 순서로 응답](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/profile-query-visual.svg)
 
 <br>
 
@@ -62,7 +62,7 @@ return gameUsers.stream()
 
 경기마다 주최자와 게임을 조회하고 신청 현황을 집계하면 같은 종류의 SQL이 반복됩니다. 연관 조회를 묶은 뒤, 남은 집계는 현재 페이지에 표시할 경기만 대상으로 처리했습니다.
 
-![표시할 경기 선택 → 신청 집계 → 응답 조립](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/match-comparison.svg)
+![표시할 경기 선택 → 신청 집계 → 응답 조립](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/match-query-visual.svg)
 
 <br>
 
@@ -111,7 +111,7 @@ return gameUsers.stream()
 
 비관적 락을 적용한 비교 시험의 처리 흐름입니다.
 
-![A가 잠금을 잡아 승인하는 동안 B는 대기하고, A 커밋 뒤 B는 정원 마감을 확인](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/approval-timeline.svg)
+![A가 잠금을 잡아 승인하는 동안 B는 대기하고, A 커밋 뒤 B는 정원 마감을 확인](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/approval-sequence-visual.svg)
 
 1. 승인 트랜잭션에서 대상 경기 행에 쓰기 잠금을 획득합니다. 같은 경기에 대한 다음 승인 요청은 앞선 트랜잭션이 끝날 때까지 기다립니다.
 2. 잠금을 획득한 뒤 신청 상태와 남은 정원을 확인합니다. 이미 승인한 신청에는 참가 기록을 다시 만들지 않고, 정원이 찬 경기에는 추가 승인을 허용하지 않습니다.

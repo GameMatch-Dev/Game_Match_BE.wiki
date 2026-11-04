@@ -4,6 +4,10 @@
 
 [![문서 홈](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/home.svg)](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/Home) [![API 명세](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/api.svg)](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/API) [![아키텍처](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/architecture.svg)](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/Architecture) ![핵심 구현](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/core-selected.svg) [![로컬 실행](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/local.svg)](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/Local-Setup)
 
+조회 비용과 승인 정합성에 관한 세 가지 사례입니다. **문제와 처리 흐름을 먼저 보고, 구현 코드와 선택 근거, 검증 결과를 이어서 읽을 수 있습니다.**
+
+<br>
+
 **구현 사례 바로가기**
 
 [![프로필 검색 — 반복 조회를 일괄 조회로](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/case-aligned-1.svg)](#게임-프로필-검색에서-반복-조회-줄이기) [![경기 목록 — 페이지에 보이는 경기만 집계](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/case-aligned-2.svg)](#친선경기-목록에서-페이지-대상만-집계하기) [![동시 승인 — 마지막 자리의 중복 승인 방지](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/case-aligned-3.svg)](#동시-승인에서-정원과-참가-기록-지키기)
@@ -41,7 +45,9 @@ return gameUsers.stream()
 
 ### 선택 이유
 
-검색 결과를 다시 순회하는 이유는 DB의 일괄 조회가 입력 ID 순서를 보장하지 않기 때문입니다. 기존 스칼라 ID 구조를 유지하면서 검색 경로만 바꿀 수 있어, 조회 한 건을 줄이기 위해 JPA 연관관계를 새로 추가하는 것보다 변경 범위가 작았습니다. [영속성 어댑터](https://github.com/GameMatch-Dev/Game_Match_BE/blob/main/src/main/java/com/hd/gamematch/gameuser/adapter/out/persistence/GameUserPersistenceAdapter.java)
+검색 결과를 다시 순회하는 이유는 DB의 일괄 조회가 입력 ID 순서를 보장하지 않기 때문입니다.
+
+기존 스칼라 ID 구조를 유지하면서 검색 경로만 바꿀 수 있어, 조회 한 건을 줄이기 위해 JPA 연관관계를 새로 추가하는 것보다 변경 범위가 작았습니다. [영속성 어댑터](https://github.com/GameMatch-Dev/Game_Match_BE/blob/main/src/main/java/com/hd/gamematch/gameuser/adapter/out/persistence/GameUserPersistenceAdapter.java)
 
 <br>
 
@@ -121,7 +127,9 @@ return gameUsers.stream()
 
 ### 선택 이유
 
-낙관적 락에서는 자리가 충분해도 같은 버전의 경기 정보를 읽은 요청 중 하나가 충돌로 실패할 수 있습니다. 그 요청을 계속 처리하려면 최신 상태를 다시 읽고 승인 조건을 확인해야 합니다. 승인 트랜잭션이 짧다는 조건에서, 같은 경기의 요청이 잠깐 기다린 뒤 최신 정원으로 판단하도록 비관적 락을 선택했습니다. 같은 경기에 요청이 집중되거나 트랜잭션이 길어지면 대기 시간이 늘어나는 비용이 있습니다.
+낙관적 락에서는 자리가 충분해도 같은 버전의 경기 정보를 읽은 요청 중 하나가 충돌로 실패할 수 있습니다. 그 요청을 계속 처리하려면 최신 상태를 다시 읽고 승인 조건을 확인해야 합니다.
+
+승인 트랜잭션이 짧다는 조건에서, 같은 경기의 요청이 잠깐 기다린 뒤 최신 정원으로 판단하도록 비관적 락을 선택했습니다. 같은 경기에 요청이 집중되거나 트랜잭션이 길어지면 대기 시간이 늘어나는 비용이 있습니다.
 
 <br>
 

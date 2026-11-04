@@ -8,4 +8,4 @@
 
 **GameMatch는 같은 게임을 하는 사람을 찾고 친선경기를 함께 열 수 있는 서비스입니다.**
 
-사용자는 게임별로 닉네임과 그룹을 등록하고, 다른 플레이어의 프로필을 검색할 수 있습니다. 게임 커뮤니티에서는 게시글과 댓글로 소통합니다.
+<img src="https://raw.githubusercontent.com/Siwon-Choi/Game_Match_FE/main/assets/readme/game_match.gif" alt="GameMatch 서비스 미리보기" width="720">

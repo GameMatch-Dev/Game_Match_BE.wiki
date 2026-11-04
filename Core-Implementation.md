@@ -4,9 +4,13 @@
 
 [![문서 홈](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/home.svg)](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/Home) [![API 명세](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/api.svg)](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/API) [![아키텍처](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/architecture.svg)](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/Architecture) ![핵심 구현](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/core-selected.svg) [![로컬 실행](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/local.svg)](https://github.com/GameMatch-Dev/Game_Match_BE/wiki/Local-Setup)
 
-**구현 사례 바로가기**
+<p align="center"><strong>구현 사례 바로가기</strong></p>
 
-[![프로필 검색 — 반복 조회를 일괄 조회로](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/case-1.svg)](#게임-프로필-검색에서-반복-조회-줄이기) [![경기 목록 — 페이지에 보이는 경기만 집계](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/case-2.svg)](#친선경기-목록에서-페이지-대상만-집계하기) [![동시 승인 — 마지막 자리의 중복 승인 방지](https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/case-3.svg)](#동시-승인에서-정원과-참가-기록-지키기)
+<p align="center">
+  <a href="#게임-프로필-검색에서-반복-조회-줄이기"><img src="https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/case-1.svg" alt="프로필 검색 — 반복 조회를 일괄 조회로" width="222" height="72"></a>
+  <a href="#친선경기-목록에서-페이지-대상만-집계하기"><img src="https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/case-2.svg" alt="경기 목록 — 페이지에 보이는 경기만 집계" width="222" height="72"></a>
+  <a href="#동시-승인에서-정원과-참가-기록-지키기"><img src="https://raw.githubusercontent.com/wiki/GameMatch-Dev/Game_Match_BE/assets/case-3.svg" alt="동시 승인 — 마지막 자리의 중복 승인 방지" width="222" height="72"></a>
+</p>
 
 ## 게임 프로필 검색에서 반복 조회 줄이기
 
